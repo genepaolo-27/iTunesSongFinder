@@ -1,0 +1,16 @@
+# Android Studio and Gradle generated files
+.gradle/
+build/
+app/build/
+local.properties
+
+# IDE and operating-system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing files and secrets
+*.jks
+*.keystore
+keystore.properties
