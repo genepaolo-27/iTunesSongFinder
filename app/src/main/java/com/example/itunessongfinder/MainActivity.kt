@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +37,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -195,6 +197,21 @@ private fun SongSearchScreen(darkTheme: Boolean, onToggleTheme: () -> Unit) {
             Button(onClick = { search() }, enabled = !isLoading, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Search, contentDescription = null)
                 Text("  Search")
+            }
+            OutlinedButton(
+                onClick = {
+                    query = ""
+                    queryError = false
+                    results = emptyList()
+                    selectedTrack = null
+                    error = null
+                    lyricsState = null
+                },
+                enabled = !isLoading,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Filled.Refresh, contentDescription = null)
+                Text("  Reset search")
             }
             TextButton(onClick = { showFavorites = !showFavorites }) {
                 Icon(if (showFavorites) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, contentDescription = null)
